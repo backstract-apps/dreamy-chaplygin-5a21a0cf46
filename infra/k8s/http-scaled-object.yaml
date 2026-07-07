@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: dreamy-chaplygin-5a21a0cf46-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-2-backstractelb-b63988-coll-ed80d8034cec42b89484de3fde9a055a/ # e.g. /infallible-naveen-... dreamy-chaplygin-5a21a0cf46/
+  scaleTargetRef:
+    name: dreamy-chaplygin-5a21a0cf46-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: dreamy-chaplygin-5a21a0cf46-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

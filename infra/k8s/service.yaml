@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: dreamy-chaplygin-5a21a0cf46-srv
+  namespace: apps-dev
+spec:
+  selector:
+    app: dreamy-chaplygin-5a21a0cf46
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
